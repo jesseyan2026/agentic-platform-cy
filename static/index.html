@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agentic Task Platform</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h1>Agentic Task Platform</h1>
+        <p>多步骤任务执行与评判平台</p>
+      </div>
+      <div class="task-list" id="taskList">
+        <p style="color:var(--text2);font-size:13px;padding:10px;">加载任务中...</p>
+      </div>
+      <div class="sidebar-controls">
+        <div style="font-size:12px;color:var(--text2);margin-bottom:8px;">Agent 模式</div>
+        <div class="mode-select">
+          <button class="mode-btn active" data-mode="scripted">脚本模式</button>
+          <button class="mode-btn" data-mode="llm">LLM 模式</button>
+        </div>
+        <button class="run-btn" id="runBtn" disabled>执行任务</button>
+        <div class="runs-list" id="runsList"></div>
+      </div>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+      <div class="tabs">
+        <div class="tab active" data-tab="steps">执行步骤</div>
+        <div class="tab" data-tab="env">环境状态</div>
+        <div class="tab" data-tab="judge">评判结果</div>
+        <div class="tab" data-tab="export">数据导出</div>
+      </div>
+      <div class="tab-content">
+        <div class="tab-panel active" id="panel-steps">
+          <div class="empty-state" id="stepsEmpty">
+            <div class="icon">&#9881;</div>
+            <h2>尚未执行</h2>
+            <p>选择任务后点击"执行任务"开始</p>
+          </div>
+          <div id="stepsContainer"></div>
+        </div>
+        <div class="tab-panel" id="panel-env">
+          <div id="envContainer">
+            <div class="empty-state">
+              <div class="icon">&#128202;</div>
+              <h2>暂无环境状态</h2>
+              <p>执行任务后可查看环境状态</p>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" id="panel-judge">
+          <div id="judgeContainer">
+            <div class="empty-state">
+              <div class="icon">&#9878;</div>
+              <h2>暂无评判结果</h2>
+              <p>任务执行完成后将自动评判</p>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" id="panel-export">
+          <div id="exportContainer">
+            <div class="empty-state">
+              <div class="icon">&#128230;</div>
+              <h2>暂无可导出数据</h2>
+              <p>完成任务执行后可导出轨迹数据</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

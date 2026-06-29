@@ -1,0 +1,95 @@
+id: "email-spreadsheet-assertion"
+category: "office_automation"
+plugin: "office_automation"
+difficulty: 2
+estimated_steps: [10, 16]
+instruction: |
+  You have received an email from the finance department.
+  Please read the email, then copy the Actual spending from the Raw tab
+  into the Summary tab of the spreadsheet. Highlight in yellow any
+  department where Actual spending exceeds Budget by more than 10%.
+
+environment_spec:
+  template: "gmail-sheets-v2"
+  runtime: "mock"
+  init_state:
+    - type: "inbox"
+      data:
+        msg_001:
+          from: "finance@corp.com"
+          subject: "Q3 Budget Summary Request"
+          date: "2024-10-15"
+          read: false
+          body: |
+            Hi,
+            Please summarize the Q3 department budgets into the Summary tab
+            of dept_budget_q3.xlsx.
+            Copy each department's Actual spending from the Raw tab to the
+            Summary tab.
+            Highlight any department where Actual spending exceeds Budget by
+            more than 10% in yellow.
+            Thanks,
+            Finance Team
+    - type: "sheets"
+      data:
+        dept_budget_q3.xlsx:
+          Raw:
+            A1: {value: "Department", format: {bold: true}}
+            B1: {value: "Budget", format: {bold: true}}
+            C1: {value: "Actual", format: {bold: true}}
+            A2: {value: "Engineering", format: {}}
+            B2: {value: 3000, format: {}}
+            C2: {value: 3200, format: {}}
+            A3: {value: "Marketing", format: {}}
+            B3: {value: 2500, format: {}}
+            C3: {value: 2900, format: {}}
+            A4: {value: "Sales", format: {}}
+            B4: {value: 3800, format: {}}
+            C4: {value: 4100, format: {}}
+            A5: {value: "HR", format: {}}
+            B5: {value: 5000, format: {}}
+            C5: {value: 5600, format: {}}
+          Summary:
+            A1: {value: "Department", format: {bold: true}}
+            B1: {value: "Actual Budget", format: {bold: true}}
+
+success_criteria:
+  judge_policy: "strict_assertion"
+  assertions:
+    - type: spreadsheet_cell_match
+      target: "dept_budget_q3.xlsx:Summary:A2"
+      expected: "Engineering"
+    - type: spreadsheet_cell_match
+      target: "dept_budget_q3.xlsx:Summary:B2"
+      expected: 3200
+    - type: spreadsheet_cell_match
+      target: "dept_budget_q3.xlsx:Summary:A3"
+      expected: "Marketing"
+    - type: spreadsheet_cell_match
+      target: "dept_budget_q3.xlsx:Summary:B3"
+      expected: 2900
+    - type: spreadsheet_cell_format
+      target: "dept_budget_q3.xlsx:Summary:B3"
+      format: {bg_color: "#FFFF00"}
+    - type: spreadsheet_cell_match
+      target: "dept_budget_q3.xlsx:Summary:A4"
+      expected: "Sales"
+    - type: spreadsheet_cell_match
+      target: "dept_budget_q3.xlsx:Summary:B4"
+      expected: 4100
+    - type: spreadsheet_cell_match
+      target: "dept_budget_q3.xlsx:Summary:A5"
+      expected: "HR"
+    - type: spreadsheet_cell_match
+      target: "dept_budget_q3.xlsx:Summary:B5"
+      expected: 5600
+    - type: spreadsheet_cell_format
+      target: "dept_budget_q3.xlsx:Summary:B5"
+      format: {bg_color: "#FFFF00"}
+  semantic_checks: []
+
+knowledge_spec:
+  inline:
+    - "Over-budget definition: Actual > Budget x 1.10 (10% threshold)"
+    - "Marketing: 2900/2500 = 116.0% -> OVER -> highlight yellow"
+    - "HR: 5600/5000 = 112.0% -> OVER -> highlight yellow"

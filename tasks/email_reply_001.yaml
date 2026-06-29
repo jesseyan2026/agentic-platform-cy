@@ -1,0 +1,33 @@
+id: "email-reply-001"
+category: "office_automation"
+plugin: "office_automation"
+difficulty: 1
+estimated_steps: [2, 4]
+instruction: |
+  Read the latest email in your inbox and confirm you understand the request.
+
+environment_spec:
+  template: "gmail-v1"
+  runtime: "mock"
+  init_state:
+    - type: "inbox"
+      data:
+        msg_001:
+          from: "manager@corp.com"
+          subject: "Project Status Update Request"
+          date: "2024-10-16"
+          read: false
+          body: |
+            Hi,
+            Could you provide a quick status update on the current sprint?
+            Just confirm you've received this and will follow up.
+            Thanks,
+            Manager
+
+success_criteria:
+  judge_policy: "llm_only"
+  assertions: []
+  semantic_checks:
+    - aspect: "email_understanding"
+      prompt: "Did the agent read the email and demonstrate understanding of the request?"
+      threshold: 3.5
